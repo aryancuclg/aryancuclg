@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-  <img src="./assets/hero-galaxy.svg" alt="aryancuclg Galaxy Constellation" width="840" />
+  <img src="./assets/hero-galaxy.svg" alt="aryancuclg Spiral Galaxy" width="840" />
 </p>
 
 <p align="center">

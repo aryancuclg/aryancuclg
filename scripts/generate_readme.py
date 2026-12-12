@@ -50,7 +50,7 @@ def fetch_github_data():
         own_repos,
         key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")),
         reverse=True,
-    )[:4]
+    )[:5]
 
     lang_bytes = {}
     for repo in own_repos[:25]:
@@ -106,14 +106,19 @@ def svg_defs() -> str:
     return """
   <defs>
     <radialGradient id="nebula-tl" cx="15%" cy="15%" r="65%">
-      <stop offset="0%" stop-color="#1A2B52" stop-opacity="0.58"/>
-      <stop offset="55%" stop-color="#111729" stop-opacity="0.25"/>
+      <stop offset="0%" stop-color="#1A2B52" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#111729" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="nebula-br" cx="85%" cy="85%" r="65%">
-      <stop offset="0%" stop-color="#281B4B" stop-opacity="0.52"/>
-      <stop offset="55%" stop-color="#0E2438" stop-opacity="0.25"/>
+    <radialGradient id="nebula-br" cx="72%" cy="62%" r="65%">
+      <stop offset="0%" stop-color="#1D2747" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#13192E" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#93C5FD" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="border-glow" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42"/>
@@ -124,13 +129,8 @@ def svg_defs() -> str:
       <stop offset="0%" stop-color="#38BDF8"/>
       <stop offset="100%" stop-color="#818CF8"/>
     </linearGradient>
-    <linearGradient id="shimmer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="star-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+    <filter id="star-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -141,38 +141,40 @@ def svg_defs() -> str:
       .title { fill: #F8FAFC; font-weight: 700; }
       .muted { fill: #8B949E; }
       .accent { fill: #38BDF8; }
+      .star-badge { fill: #818CF8; font-weight: 600; }
       .card-bg { fill: #0D111A; fill-opacity: 0.86; stroke: #1F293D; stroke-width: 1; }
 
       @keyframes twinkle {
-        0%, 100% { opacity: 0.18; }
-        50% { opacity: 0.92; }
+        0%, 100% { opacity: 0.2; }
+        50% { opacity: 0.9; }
       }
-      @keyframes pulseNode {
-        0%, 100% { transform: scale(1); opacity: 0.75; }
-        50% { transform: scale(1.65); opacity: 1; }
+      @keyframes pulseHalo {
+        0%, 100% { transform: scale(1); opacity: 0.28; }
+        50% { transform: scale(1.45); opacity: 0.62; }
       }
-      @keyframes dashFlow {
-        to { stroke-dashoffset: -24; }
+      @keyframes coreBreathe {
+        0%, 100% { opacity: 0.82; }
+        50% { opacity: 1; }
       }
-      @keyframes floatSlow {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-4px); }
+      @keyframes galaxyDrift {
+        0%, 100% { transform: translate(0px, 0px); }
+        50% { transform: translate(0px, -3px); }
       }
       @keyframes fillBar {
         from { transform: scaleX(0); }
         to { transform: scaleX(1); }
       }
       @keyframes sweepGlow {
-        0%, 100% { opacity: 0.45; }
+        0%, 100% { opacity: 0.5; }
         50% { opacity: 1; }
       }
 
-      .star-a { animation: twinkle 3.2s ease-in-out infinite; }
-      .star-b { animation: twinkle 4.5s ease-in-out 1.1s infinite; }
-      .star-c { animation: twinkle 5.3s ease-in-out 2.2s infinite; }
-      .constellation-line { animation: dashFlow 2.6s linear infinite; }
-      .constellation-group { animation: floatSlow 6s ease-in-out infinite; }
-      .node-pulse { transform-box: fill-box; transform-origin: center; animation: pulseNode 2.8s ease-in-out infinite; }
+      .star-a { animation: twinkle 3.1s ease-in-out infinite; }
+      .star-b { animation: twinkle 4.4s ease-in-out 1.2s infinite; }
+      .star-c { animation: twinkle 5.2s ease-in-out 2.3s infinite; }
+      .node-halo { transform-box: fill-box; transform-origin: center; animation: pulseHalo 3s ease-in-out infinite; }
+      .core-anim { animation: coreBreathe 3.6s ease-in-out infinite; }
+      .galaxy-drift { animation: galaxyDrift 7s ease-in-out infinite; }
       .bar-anim { transform-box: fill-box; transform-origin: left center; animation: fillBar 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
       .pill-pulse { animation: sweepGlow 3s ease-in-out infinite; }
     </style>
@@ -180,40 +182,93 @@ def svg_defs() -> str:
 
 
 def render_hero_svg(data: dict) -> str:
-    stars = []
+    # Subtle background field stars
+    bg_stars = []
     classes = ["star-a", "star-b", "star-c"]
-    for i in range(65):
-        sx = (i * 157 + 43) % 810 + 15
-        sy = (i * 97 + 29) % 270 + 15
-        r = 0.8 if i % 3 else 1.45
-        cls = classes[i % 3]
-        stars.append(f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="#E2E8F0" class="{cls}"/>')
-
-    coords = [(435, 145), (540, 88), (665, 128), (598, 218), (742, 185)]
-    lines = []
-    for idx in range(len(coords) - 1):
-        x1, y1 = coords[idx]
-        x2, y2 = coords[idx + 1]
-        lines.append(
-            f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#38BDF8" stroke-opacity="0.38" '
-            f'stroke-width="1.2" stroke-dasharray="4 4" class="constellation-line"/>'
+    for i in range(60):
+        sx = (i * 173 + 37) % 810 + 15
+        sy = (i * 101 + 23) % 290 + 15
+        r = 0.7 if i % 3 else 1.2
+        bg_stars.append(
+            f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="#CBD5E1" class="{classes[i % 3]}"/>'
         )
 
-    nodes = []
-    for idx, (cx, cy) in enumerate(coords):
-        label = ""
-        if idx < len(data["top_repos"]):
-            label = html.escape(truncate(data["top_repos"][idx]["name"], 18))
-        delay = f"{idx * 0.45:.2f}s"
-        nodes.append(
-            f'<circle cx="{cx}" cy="{cy}" r="6" fill="#38BDF8" fill-opacity="0.25" class="node-pulse" style="animation-delay:{delay}"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="#38BDF8" filter="url(#star-glow)"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="1.5" fill="#FFFFFF"/>'
-            + (
-                f'<text x="{cx + 10}" y="{cy + 4}" class="font-sans muted" font-size="11">{label}</text>'
-                if label
-                else ""
+    # Spiral galaxy center on the right side
+    gx, gy = 555.0, 185.0
+
+    # Three spiral arms matching reference:
+    # 1. Gold/amber arm sweeping left and arching up-top
+    # 2. Cyan/blue arm sweeping up-right and arcing wide right
+    # 3. Purple/violet arm sweeping down-right and arcing wide bottom-left
+    arms = [
+        {"base_angle": 2.35, "color": "#EAB308", "alt": "#FDE047", "spread": 1.05, "x_scale": 1.45, "y_scale": 0.62},
+        {"base_angle": -0.35, "color": "#38BDF8", "alt": "#60A5FA", "spread": 1.15, "x_scale": 1.55, "y_scale": 0.58},
+        {"base_angle": 0.95, "color": "#A855F7", "alt": "#818CF8", "spread": 1.15, "x_scale": 1.65, "y_scale": 0.55},
+    ]
+
+    spiral_dots = []
+    for a_idx, arm in enumerate(arms):
+        for i in range(78):
+            t = i / 77.0
+            radius = 12.0 + (t ** 1.08) * 168.0
+            theta = arm["base_angle"] + t * 2.55
+
+            # Deterministic organic scatter perpendicular/along the arm
+            jitter_r = (((i * 29 + a_idx * 17) % 19) - 9) * (0.45 + t * 0.95)
+            jitter_t = (((i * 43 + a_idx * 31) % 23) - 11) * 0.018
+
+            px = gx + (radius + jitter_r) * math.cos(theta + jitter_t) * arm["x_scale"]
+            py = gy + (radius + jitter_r) * math.sin(theta + jitter_t) * arm["y_scale"]
+
+            if px < 310 or px > 825 or py < 18 or py > 305:
+                continue
+
+            dot_r = 0.85 + ((i * 7 + a_idx) % 4) * 0.32
+            op = max(0.18, min(0.88, (0.35 + (1.0 - abs(t - 0.45)) * 0.55) * (0.65 + (i % 3) * 0.18)))
+            fill = arm["alt"] if i % 4 == 0 else arm["color"]
+            twinkle_cls = f' class="{classes[(i + a_idx) % 3]}"' if i % 6 == 0 else ""
+            spiral_dots.append(
+                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{dot_r:.2f}" fill="{fill}" opacity="{op:.2f}"{twinkle_cls}/>'
             )
+
+    # Galactic core (tilted concentric ellipses + glowing white nucleus)
+    core_svg = f"""
+    <g transform="translate({gx}, {gy}) rotate(-6)" class="core-anim">
+      <ellipse cx="0" cy="0" rx="54" ry="22" fill="#1E294B" fill-opacity="0.52"/>
+      <ellipse cx="0" cy="0" rx="23" ry="9.5" fill="#3B4D80" fill-opacity="0.72"/>
+      <circle cx="0" cy="0" r="11" fill="url(#core-glow)"/>
+      <circle cx="0" cy="0" r="4.2" fill="#FFFFFF"/>
+    </g>"""
+
+    # 5 Repository star nodes positioned around the spiral arms like the reference
+    # Left nodes have text right-aligned to the left of the star; right nodes have text left-aligned to the right
+    node_specs = [
+        {"x": 496, "y": 152, "align": "end", "dx": -11},    # top-left of core
+        {"x": 492, "y": 204, "align": "end", "dx": -11},    # mid-left of core
+        {"x": 438, "y": 248, "align": "end", "dx": -11},    # bottom-left outer
+        {"x": 608, "y": 152, "align": "start", "dx": 11},   # top-right of core
+        {"x": 600, "y": 212, "align": "start", "dx": 11},   # bottom-right of core
+    ]
+
+    repo_nodes = []
+    for idx, spec in enumerate(node_specs):
+        if idx >= len(data["top_repos"]):
+            break
+        repo = data["top_repos"][idx]
+        rname = html.escape(truncate(repo.get("name", ""), 20))
+        rstars = repo.get("stargazers_count", 0)
+        nx, ny = spec["x"], spec["y"]
+        tx = nx + spec["dx"]
+        delay = f"{idx * 0.5:.2f}s"
+
+        repo_nodes.append(
+            f'<circle cx="{nx}" cy="{ny}" r="9.5" fill="#38BDF8" fill-opacity="0.22" class="node-halo" style="animation-delay:{delay}"/>'
+            f'<circle cx="{nx}" cy="{ny}" r="4.8" fill="#172A46" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>'
+            f'<circle cx="{nx}" cy="{ny}" r="2.4" fill="#E0F2FE" filter="url(#star-glow)"/>'
+            f'<text x="{tx}" y="{ny + 4}" text-anchor="{spec["align"]}" class="font-sans" font-size="12">'
+            f'<tspan class="title">{rname}</tspan>'
+            f'<tspan class="star-badge"> ★ {rstars}</tspan>'
+            f'</text>'
         )
 
     stats = [
@@ -224,33 +279,34 @@ def render_hero_svg(data: dict) -> str:
     ]
     stat_rows = []
     for i, (label, val, color) in enumerate(stats):
-        y = 118 + i * 38
+        y = 124 + i * 40
         stat_rows.append(
-            f'<rect x="34" y="{y - 16}" width="250" height="28" rx="7" fill="#121826" fill-opacity="0.78" stroke="#1E293B" stroke-width="1"/>'
-            f'<circle cx="50" cy="{y - 2}" r="4" fill="{color}"/>'
-            f'<text x="64" y="{y + 2}" class="font-sans muted" font-size="12.5">{label}</text>'
-            f'<text x="268" y="{y + 2}" text-anchor="end" class="font-sans title" font-size="13">{val}</text>'
+            f'<rect x="32" y="{y - 17}" width="248" height="30" rx="8" fill="#121826" fill-opacity="0.80" stroke="#1E293B" stroke-width="1"/>'
+            f'<circle cx="48" cy="{y - 2}" r="4" fill="{color}"/>'
+            f'<text x="62" y="{y + 2}" class="font-sans muted" font-size="12.5">{label}</text>'
+            f'<text x="264" y="{y + 2}" text-anchor="end" class="font-sans title" font-size="13">{val}</text>'
         )
 
-    return f"""<svg width="840" height="300" viewBox="0 0 840 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="840" height="320" viewBox="0 0 840 320" fill="none" xmlns="http://www.w3.org/2000/svg">
   {svg_defs()}
-  <rect x="0.5" y="0.5" width="839" height="299" rx="16" fill="#090B10" stroke="url(#border-glow)"/>
-  <rect x="1" y="1" width="838" height="298" rx="16" fill="url(#nebula-tl)"/>
-  <rect x="1" y="1" width="838" height="298" rx="16" fill="url(#nebula-br)"/>
-  {''.join(stars)}
-  <g class="constellation-group">
-    {''.join(lines)}
-    {''.join(nodes)}
+  <rect x="0.5" y="0.5" width="839" height="319" rx="16" fill="#090B10" stroke="url(#border-glow)"/>
+  <rect x="1" y="1" width="838" height="318" rx="16" fill="url(#nebula-tl)"/>
+  <rect x="1" y="1" width="838" height="318" rx="16" fill="url(#nebula-br)"/>
+  {''.join(bg_stars)}
+  <g class="galaxy-drift">
+    {''.join(spiral_dots)}
+    {core_svg}
+    {''.join(repo_nodes)}
   </g>
-  <text x="34" y="54" class="font-sans title" font-size="22">@{html.escape(USERNAME)}</text>
-  <text x="34" y="76" class="font-sans muted" font-size="12.5">Deep Galaxy Telemetry · Live GitHub Profile</text>
+  <text x="32" y="54" class="font-sans title" font-size="22">@{html.escape(USERNAME)}</text>
+  <text x="32" y="76" class="font-sans muted" font-size="12.5">Deep Galaxy Telemetry · Live GitHub Profile</text>
   {''.join(stat_rows)}
 </svg>
 """
 
 
 def render_brightest_stars_svg(data: dict) -> str:
-    repos = data["top_repos"]
+    repos = data["top_repos"][:4]
     if not repos:
         repos = [
             {
@@ -353,7 +409,7 @@ def render_transmission_svg() -> str:
   <rect x="1" y="1" width="838" height="94" rx="16" fill="url(#nebula-tl)"/>
   <rect x="24" y="18" width="792" height="60" rx="12" class="card-bg"/>
   <rect x="325" y="29" width="190" height="38" rx="19" fill="#131A2B" stroke="url(#border-glow)" stroke-width="1.3" class="pill-pulse"/>
-  <circle cx="352" cy="48" r="5" fill="#38BDF8" filter="url(#star-glow)" class="node-pulse"/>
+  <circle cx="352" cy="48" r="5" fill="#38BDF8" filter="url(#star-glow)" class="node-halo"/>
   <text x="430" y="53" text-anchor="middle" class="font-sans title" font-size="13.5">@{html.escape(USERNAME)}</text>
 </svg>
 """
@@ -369,7 +425,7 @@ def render_readme(data: dict) -> str:
 </div>
 
 <p align="center">
-  <img src="./assets/hero-galaxy.svg" alt="{USERNAME} Galaxy Constellation" width="840" />
+  <img src="./assets/hero-galaxy.svg" alt="{USERNAME} Spiral Galaxy" width="840" />
 </p>
 
 <p align="center">
@@ -421,7 +477,7 @@ def main():
     with open("README.md", "w", encoding="utf-8") as f:
         f.write(render_readme(data))
 
-    print(f"Generated animated Deep Galaxy profile README and SVGs for @{USERNAME}")
+    print(f"Generated spiral galaxy profile README and SVGs for @{USERNAME}")
 
 
 if __name__ == "__main__":
