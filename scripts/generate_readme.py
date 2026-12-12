@@ -3,6 +3,7 @@ import json
 import math
 import os
 import urllib.error
+import time
 import urllib.request
 
 USERNAME = os.getenv("GITHUB_USERNAME", "aryancuclg")
@@ -416,6 +417,7 @@ def render_transmission_svg() -> str:
 
 
 def render_readme(data: dict) -> str:
+    v = int(time.time())
     top_lang = data["top_languages"][0]["name"] if data["top_languages"] else "Python"
     name = html.escape(data["name"])
     bio = html.escape(data["bio"])
@@ -425,7 +427,7 @@ def render_readme(data: dict) -> str:
 </div>
 
 <p align="center">
-  <img src="./assets/hero-galaxy.svg" alt="{USERNAME} Spiral Galaxy" width="840" />
+  <img src="./assets/hero-galaxy.svg?v={v}" alt="{USERNAME} Spiral Galaxy" width="840" />
 </p>
 
 <p align="center">
@@ -435,20 +437,20 @@ def render_readme(data: dict) -> str:
 ### Brightest stars
 
 <p align="center">
-  <img src="./assets/brightest-stars.svg" alt="Brightest Stars Repositories" width="840" />
+  <img src="./assets/brightest-stars.svg?v={v}" alt="Brightest Stars Repositories" width="840" />
 </p>
 
 ### Elements
 
 <p align="center">
-  <img src="./assets/elements-stack.svg" alt="Language Stack" width="840" />
+  <img src="./assets/elements-stack.svg?v={v}" alt="Language Stack" width="840" />
 </p>
 
 ### Transmission
 
 <p align="center">
   <a href="https://github.com/{USERNAME}">
-    <img src="./assets/transmission.svg" alt="Connect with @{USERNAME}" width="840" />
+    <img src="./assets/transmission.svg?v={v}" alt="Connect with @{USERNAME}" width="840" />
   </a>
 </p>
 
@@ -462,16 +464,16 @@ def main():
     os.makedirs("assets", exist_ok=True)
     data = fetch_github_data()
 
-    with open("assets/hero-galaxy.svg", "w", encoding="utf-8") as f:
+    with open("assets/hero-galaxy.svg?v={v}", "w", encoding="utf-8") as f:
         f.write(render_hero_svg(data))
 
-    with open("assets/brightest-stars.svg", "w", encoding="utf-8") as f:
+    with open("assets/brightest-stars.svg?v={v}", "w", encoding="utf-8") as f:
         f.write(render_brightest_stars_svg(data))
 
-    with open("assets/elements-stack.svg", "w", encoding="utf-8") as f:
+    with open("assets/elements-stack.svg?v={v}", "w", encoding="utf-8") as f:
         f.write(render_elements_svg(data))
 
-    with open("assets/transmission.svg", "w", encoding="utf-8") as f:
+    with open("assets/transmission.svg?v={v}", "w", encoding="utf-8") as f:
         f.write(render_transmission_svg())
 
     with open("README.md", "w", encoding="utf-8") as f:
@@ -482,3 +484,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
