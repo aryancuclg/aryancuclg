@@ -2,26 +2,31 @@
   
   <defs>
     <radialGradient id="nebula-tl" cx="15%" cy="15%" r="65%">
-      <stop offset="0%" stop-color="#1A2B52" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#1A2B52" stop-opacity="0.58"/>
       <stop offset="55%" stop-color="#111729" stop-opacity="0.25"/>
       <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="nebula-br" cx="85%" cy="85%" r="65%">
-      <stop offset="0%" stop-color="#281B4B" stop-opacity="0.50"/>
+      <stop offset="0%" stop-color="#281B4B" stop-opacity="0.52"/>
       <stop offset="55%" stop-color="#0E2438" stop-opacity="0.25"/>
       <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="border-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#1F293D" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#1F293D" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.42"/>
     </linearGradient>
     <linearGradient id="bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8"/>
       <stop offset="100%" stop-color="#818CF8"/>
     </linearGradient>
-    <filter id="star-glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+    <linearGradient id="shimmer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="star-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -33,6 +38,39 @@
       .muted { fill: #8B949E; }
       .accent { fill: #38BDF8; }
       .card-bg { fill: #0D111A; fill-opacity: 0.86; stroke: #1F293D; stroke-width: 1; }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.18; }
+        50% { opacity: 0.92; }
+      }
+      @keyframes pulseNode {
+        0%, 100% { transform: scale(1); opacity: 0.75; }
+        50% { transform: scale(1.65); opacity: 1; }
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes fillBar {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes sweepGlow {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+
+      .star-a { animation: twinkle 3.2s ease-in-out infinite; }
+      .star-b { animation: twinkle 4.5s ease-in-out 1.1s infinite; }
+      .star-c { animation: twinkle 5.3s ease-in-out 2.2s infinite; }
+      .constellation-line { animation: dashFlow 2.6s linear infinite; }
+      .constellation-group { animation: floatSlow 6s ease-in-out infinite; }
+      .node-pulse { transform-box: fill-box; transform-origin: center; animation: pulseNode 2.8s ease-in-out infinite; }
+      .bar-anim { transform-box: fill-box; transform-origin: left center; animation: fillBar 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .pill-pulse { animation: sweepGlow 3s ease-in-out infinite; }
     </style>
   </defs>
   <rect x="0.5" y="0.5" width="839" height="283" rx="16" fill="#090B10" stroke="url(#border-glow)"/>
@@ -41,5 +79,5 @@
   <text x="46" y="54" class="font-sans title" font-size="16">Language Stack</text>
   <rect x="688" y="37" width="104" height="24" rx="12" fill="#131B2E" stroke="#26334D" stroke-width="1"/>
   <text x="740" y="53" text-anchor="middle" class="font-sans accent" font-size="11.5">5 repositories</text>
-  <circle cx="52" cy="88" r="4.5" fill="#3572A5"/><text x="66" y="92" class="font-sans title" font-size="13">Python</text><text x="275" y="92" text-anchor="end" class="font-sans muted" font-size="12.5">40.5%</text><rect x="295" y="82" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="82" width="186" height="8" rx="4" fill="url(#bar-grad)"/><circle cx="52" cy="124" r="4.5" fill="#3178C6"/><text x="66" y="128" class="font-sans title" font-size="13">TypeScript</text><text x="275" y="128" text-anchor="end" class="font-sans muted" font-size="12.5">29.2%</text><rect x="295" y="118" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="118" width="134" height="8" rx="4" fill="url(#bar-grad)"/><circle cx="52" cy="160" r="4.5" fill="#563D7C"/><text x="66" y="164" class="font-sans title" font-size="13">CSS</text><text x="275" y="164" text-anchor="end" class="font-sans muted" font-size="12.5">18.5%</text><rect x="295" y="154" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="154" width="85" height="8" rx="4" fill="url(#bar-grad)"/><circle cx="52" cy="196" r="4.5" fill="#E34C26"/><text x="66" y="200" class="font-sans title" font-size="13">HTML</text><text x="275" y="200" text-anchor="end" class="font-sans muted" font-size="12.5">10.3%</text><rect x="295" y="190" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="190" width="47" height="8" rx="4" fill="url(#bar-grad)"/><circle cx="52" cy="232" r="4.5" fill="#38BDF8"/><text x="66" y="236" class="font-sans title" font-size="13">TSQL</text><text x="275" y="236" text-anchor="end" class="font-sans muted" font-size="12.5">0.8%</text><rect x="295" y="226" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="226" width="8" height="8" rx="4" fill="url(#bar-grad)"/>
+  <circle cx="52" cy="88" r="4.5" fill="#3572A5"/><text x="66" y="92" class="font-sans title" font-size="13">Python</text><text x="275" y="92" text-anchor="end" class="font-sans muted" font-size="12.5">42.3%</text><rect x="295" y="82" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="82" width="194" height="8" rx="4" fill="url(#bar-grad)" class="bar-anim" style="animation-delay:0.00s"/><circle cx="52" cy="124" r="4.5" fill="#3178C6"/><text x="66" y="128" class="font-sans title" font-size="13">TypeScript</text><text x="275" y="128" text-anchor="end" class="font-sans muted" font-size="12.5">28.3%</text><rect x="295" y="118" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="118" width="130" height="8" rx="4" fill="url(#bar-grad)" class="bar-anim" style="animation-delay:0.14s"/><circle cx="52" cy="160" r="4.5" fill="#563D7C"/><text x="66" y="164" class="font-sans title" font-size="13">CSS</text><text x="275" y="164" text-anchor="end" class="font-sans muted" font-size="12.5">18.0%</text><rect x="295" y="154" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="154" width="82" height="8" rx="4" fill="url(#bar-grad)" class="bar-anim" style="animation-delay:0.28s"/><circle cx="52" cy="196" r="4.5" fill="#E34C26"/><text x="66" y="200" class="font-sans title" font-size="13">HTML</text><text x="275" y="200" text-anchor="end" class="font-sans muted" font-size="12.5">10.0%</text><rect x="295" y="190" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="190" width="46" height="8" rx="4" fill="url(#bar-grad)" class="bar-anim" style="animation-delay:0.42s"/><circle cx="52" cy="232" r="4.5" fill="#38BDF8"/><text x="66" y="236" class="font-sans title" font-size="13">TSQL</text><text x="275" y="236" text-anchor="end" class="font-sans muted" font-size="12.5">0.8%</text><rect x="295" y="226" width="460" height="8" rx="4" fill="#161B26"/><rect x="295" y="226" width="8" height="8" rx="4" fill="url(#bar-grad)" class="bar-anim" style="animation-delay:0.56s"/>
 </svg>

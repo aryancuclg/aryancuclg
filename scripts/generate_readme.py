@@ -83,8 +83,8 @@ def fetch_github_data():
     ]
 
     return {
-        "name": user.get("name") or "Aryan",
-        "bio": user.get("bio") or "I am a developer from India",
+        "name": user.get("name") or "Aryan Pratap Singh",
+        "bio": user.get("bio") or "Frontend or full-stack engineer",
         "public_repos": user.get("public_repos", len(own_repos)),
         "followers": user.get("followers", 0),
         "total_stars": total_stars,
@@ -106,26 +106,31 @@ def svg_defs() -> str:
     return """
   <defs>
     <radialGradient id="nebula-tl" cx="15%" cy="15%" r="65%">
-      <stop offset="0%" stop-color="#1A2B52" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#1A2B52" stop-opacity="0.58"/>
       <stop offset="55%" stop-color="#111729" stop-opacity="0.25"/>
       <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="nebula-br" cx="85%" cy="85%" r="65%">
-      <stop offset="0%" stop-color="#281B4B" stop-opacity="0.50"/>
+      <stop offset="0%" stop-color="#281B4B" stop-opacity="0.52"/>
       <stop offset="55%" stop-color="#0E2438" stop-opacity="0.25"/>
       <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="border-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="#1F293D" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#1F293D" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.42"/>
     </linearGradient>
     <linearGradient id="bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8"/>
       <stop offset="100%" stop-color="#818CF8"/>
     </linearGradient>
-    <filter id="star-glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+    <linearGradient id="shimmer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="star-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -137,26 +142,61 @@ def svg_defs() -> str:
       .muted { fill: #8B949E; }
       .accent { fill: #38BDF8; }
       .card-bg { fill: #0D111A; fill-opacity: 0.86; stroke: #1F293D; stroke-width: 1; }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.18; }
+        50% { opacity: 0.92; }
+      }
+      @keyframes pulseNode {
+        0%, 100% { transform: scale(1); opacity: 0.75; }
+        50% { transform: scale(1.65); opacity: 1; }
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes fillBar {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes sweepGlow {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+
+      .star-a { animation: twinkle 3.2s ease-in-out infinite; }
+      .star-b { animation: twinkle 4.5s ease-in-out 1.1s infinite; }
+      .star-c { animation: twinkle 5.3s ease-in-out 2.2s infinite; }
+      .constellation-line { animation: dashFlow 2.6s linear infinite; }
+      .constellation-group { animation: floatSlow 6s ease-in-out infinite; }
+      .node-pulse { transform-box: fill-box; transform-origin: center; animation: pulseNode 2.8s ease-in-out infinite; }
+      .bar-anim { transform-box: fill-box; transform-origin: left center; animation: fillBar 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .pill-pulse { animation: sweepGlow 3s ease-in-out infinite; }
     </style>
   </defs>"""
 
 
 def render_hero_svg(data: dict) -> str:
     stars = []
-    for i in range(55):
+    classes = ["star-a", "star-b", "star-c"]
+    for i in range(65):
         sx = (i * 157 + 43) % 810 + 15
         sy = (i * 97 + 29) % 270 + 15
-        r = 0.7 if i % 3 else 1.25
-        op = 0.25 + (i % 5) * 0.14
-        stars.append(f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="#E2E8F0" opacity="{op:.2f}"/>')
+        r = 0.8 if i % 3 else 1.45
+        cls = classes[i % 3]
+        stars.append(f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="#E2E8F0" class="{cls}"/>')
 
-    coords = [(430, 145), (535, 92), (655, 130), (595, 215), (735, 185)]
+    coords = [(435, 145), (540, 88), (665, 128), (598, 218), (742, 185)]
     lines = []
     for idx in range(len(coords) - 1):
         x1, y1 = coords[idx]
         x2, y2 = coords[idx + 1]
         lines.append(
-            f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 3"/>'
+            f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#38BDF8" stroke-opacity="0.38" '
+            f'stroke-width="1.2" stroke-dasharray="4 4" class="constellation-line"/>'
         )
 
     nodes = []
@@ -164,11 +204,13 @@ def render_hero_svg(data: dict) -> str:
         label = ""
         if idx < len(data["top_repos"]):
             label = html.escape(truncate(data["top_repos"][idx]["name"], 18))
+        delay = f"{idx * 0.45:.2f}s"
         nodes.append(
+            f'<circle cx="{cx}" cy="{cy}" r="6" fill="#38BDF8" fill-opacity="0.25" class="node-pulse" style="animation-delay:{delay}"/>'
             f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="#38BDF8" filter="url(#star-glow)"/>'
             f'<circle cx="{cx}" cy="{cy}" r="1.5" fill="#FFFFFF"/>'
             + (
-                f'<text x="{cx + 9}" y="{cy + 4}" class="font-sans muted" font-size="11">{label}</text>'
+                f'<text x="{cx + 10}" y="{cy + 4}" class="font-sans muted" font-size="11">{label}</text>'
                 if label
                 else ""
             )
@@ -184,7 +226,7 @@ def render_hero_svg(data: dict) -> str:
     for i, (label, val, color) in enumerate(stats):
         y = 118 + i * 38
         stat_rows.append(
-            f'<rect x="34" y="{y - 16}" width="250" height="28" rx="7" fill="#121826" fill-opacity="0.75" stroke="#1E293B" stroke-width="1"/>'
+            f'<rect x="34" y="{y - 16}" width="250" height="28" rx="7" fill="#121826" fill-opacity="0.78" stroke="#1E293B" stroke-width="1"/>'
             f'<circle cx="50" cy="{y - 2}" r="4" fill="{color}"/>'
             f'<text x="64" y="{y + 2}" class="font-sans muted" font-size="12.5">{label}</text>'
             f'<text x="268" y="{y + 2}" text-anchor="end" class="font-sans title" font-size="13">{val}</text>'
@@ -196,8 +238,10 @@ def render_hero_svg(data: dict) -> str:
   <rect x="1" y="1" width="838" height="298" rx="16" fill="url(#nebula-tl)"/>
   <rect x="1" y="1" width="838" height="298" rx="16" fill="url(#nebula-br)"/>
   {''.join(stars)}
-  {''.join(lines)}
-  {''.join(nodes)}
+  <g class="constellation-group">
+    {''.join(lines)}
+    {''.join(nodes)}
+  </g>
   <text x="34" y="54" class="font-sans title" font-size="22">@{html.escape(USERNAME)}</text>
   <text x="34" y="76" class="font-sans muted" font-size="12.5">Deep Galaxy Telemetry · Live GitHub Profile</text>
   {''.join(stat_rows)}
@@ -218,7 +262,7 @@ def render_brightest_stars_svg(data: dict) -> str:
         ]
 
     rows = math.ceil(len(repos) / 2)
-    height = 36 + rows * 118 + 14
+    height = 64 + rows * 118 + 14
     max_stars = max((r.get("stargazers_count", 0) for r in repos), default=1) or 1
 
     cards = []
@@ -226,7 +270,7 @@ def render_brightest_stars_svg(data: dict) -> str:
         col = idx % 2
         row = idx // 2
         x = 24 + col * 402
-        y = 24 + row * 118
+        y = 50 + row * 118
         w = 390
         h = 104
 
@@ -238,7 +282,7 @@ def render_brightest_stars_svg(data: dict) -> str:
 
         radius = 18
         circ = 2 * math.pi * radius
-        ratio = min(1.0, max(0.22, (stars_count + 1) / (max_stars + 1)))
+        ratio = min(1.0, max(0.25, (stars_count + 1) / (max_stars + 1)))
         dash = circ * ratio
         cx, cy = x + w - 44, y + 52
 
@@ -251,7 +295,9 @@ def render_brightest_stars_svg(data: dict) -> str:
             f'<text x="{x + 135}" y="{y + 84}" class="font-sans muted" font-size="12">★ {stars_count}</text>'
             f'<circle cx="{cx}" cy="{cy}" r="{radius}" stroke="#1E293B" stroke-width="3.5" fill="none"/>'
             f'<circle cx="{cx}" cy="{cy}" r="{radius}" stroke="url(#bar-grad)" stroke-width="3.5" fill="none" '
-            f'stroke-dasharray="{dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90 {cx} {cy})"/>'
+            f'stroke-dasharray="{dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90 {cx} {cy})">'
+            f'<animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{dash:.1f} {circ:.1f}" dur="1.2s" fill="freeze"/>'
+            f'</circle>'
             f'<text x="{cx}" y="{cy + 4}" text-anchor="middle" class="font-sans title" font-size="11">{stars_count}</text>'
         )
 
@@ -260,6 +306,8 @@ def render_brightest_stars_svg(data: dict) -> str:
   <rect x="0.5" y="0.5" width="839" height="{height - 1}" rx="16" fill="#090B10" stroke="url(#border-glow)"/>
   <rect x="1" y="1" width="838" height="{height - 2}" rx="16" fill="url(#nebula-tl)"/>
   <rect x="1" y="1" width="838" height="{height - 2}" rx="16" fill="url(#nebula-br)"/>
+  <text x="28" y="33" class="font-sans muted" font-size="11" letter-spacing="1.4" font-weight="600">PROJECTS LIST</text>
+  <text x="812" y="33" text-anchor="end" class="font-sans muted" font-size="11.5">Total repositories: {data["public_repos"]}</text>
   {''.join(cards)}
 </svg>
 """
@@ -276,12 +324,13 @@ def render_elements_svg(data: dict) -> str:
         y = 92 + idx * 36
         bar_max = 460
         bar_w = max(8, int((item["pct"] / 100.0) * bar_max))
+        delay = f"{idx * 0.14:.2f}s"
         rows.append(
             f'<circle cx="52" cy="{y - 4}" r="4.5" fill="{item["color"]}"/>'
             f'<text x="66" y="{y}" class="font-sans title" font-size="13">{html.escape(item["name"])}</text>'
             f'<text x="275" y="{y}" text-anchor="end" class="font-sans muted" font-size="12.5">{item["pct"]:.1f}%</text>'
             f'<rect x="295" y="{y - 10}" width="{bar_max}" height="8" rx="4" fill="#161B26"/>'
-            f'<rect x="295" y="{y - 10}" width="{bar_w}" height="8" rx="4" fill="url(#bar-grad)"/>'
+            f'<rect x="295" y="{y - 10}" width="{bar_w}" height="8" rx="4" fill="url(#bar-grad)" class="bar-anim" style="animation-delay:{delay}"/>'
         )
 
     return f"""<svg width="840" height="{height}" viewBox="0 0 840 {height}" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -303,9 +352,9 @@ def render_transmission_svg() -> str:
   <rect x="0.5" y="0.5" width="839" height="95" rx="16" fill="#090B10" stroke="url(#border-glow)"/>
   <rect x="1" y="1" width="838" height="94" rx="16" fill="url(#nebula-tl)"/>
   <rect x="24" y="18" width="792" height="60" rx="12" class="card-bg"/>
-  <rect x="330" y="30" width="180" height="36" rx="18" fill="#131A2B" stroke="url(#border-glow)" stroke-width="1.2"/>
-  <circle cx="356" cy="48" r="5" fill="#38BDF8" filter="url(#star-glow)"/>
-  <text x="428" y="53" text-anchor="middle" class="font-sans title" font-size="13.5">@{html.escape(USERNAME)}</text>
+  <rect x="325" y="29" width="190" height="38" rx="19" fill="#131A2B" stroke="url(#border-glow)" stroke-width="1.3" class="pill-pulse"/>
+  <circle cx="352" cy="48" r="5" fill="#38BDF8" filter="url(#star-glow)" class="node-pulse"/>
+  <text x="430" y="53" text-anchor="middle" class="font-sans title" font-size="13.5">@{html.escape(USERNAME)}</text>
 </svg>
 """
 
@@ -348,7 +397,7 @@ def render_readme(data: dict) -> str:
 </p>
 
 <p align="center">
-  <sub>Updated automatically via GitHub Actions  ·  <a href="https://github.com/{USERNAME}/{USERNAME}">View source</a></sub>
+  <sub>GitHub  ·  Updated automatically via GitHub Actions  ·  <a href="https://github.com/{USERNAME}/{USERNAME}">View source</a></sub>
 </p>
 """
 
@@ -372,7 +421,7 @@ def main():
     with open("README.md", "w", encoding="utf-8") as f:
         f.write(render_readme(data))
 
-    print(f"Generated Deep Galaxy profile README and SVGs for @{USERNAME}")
+    print(f"Generated animated Deep Galaxy profile README and SVGs for @{USERNAME}")
 
 
 if __name__ == "__main__":

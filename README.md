@@ -32,5 +32,5 @@
 </p>
 
 <p align="center">
-  <sub>Updated automatically via GitHub Actions  ·  <a href="https://github.com/aryancuclg/aryancuclg">View source</a></sub>
+  <sub>GitHub  ·  Updated automatically via GitHub Actions  ·  <a href="https://github.com/aryancuclg/aryancuclg">View source</a></sub>
 </p>
