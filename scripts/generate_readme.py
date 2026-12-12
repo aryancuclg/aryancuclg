@@ -464,16 +464,16 @@ def main():
     os.makedirs("assets", exist_ok=True)
     data = fetch_github_data()
 
-    with open("assets/hero-galaxy.svg?v={v}", "w", encoding="utf-8") as f:
+    with open("assets/hero-galaxy.svg", "w", encoding="utf-8") as f:
         f.write(render_hero_svg(data))
 
-    with open("assets/brightest-stars.svg?v={v}", "w", encoding="utf-8") as f:
+    with open("assets/brightest-stars.svg", "w", encoding="utf-8") as f:
         f.write(render_brightest_stars_svg(data))
 
-    with open("assets/elements-stack.svg?v={v}", "w", encoding="utf-8") as f:
+    with open("assets/elements-stack.svg", "w", encoding="utf-8") as f:
         f.write(render_elements_svg(data))
 
-    with open("assets/transmission.svg?v={v}", "w", encoding="utf-8") as f:
+    with open("assets/transmission.svg", "w", encoding="utf-8") as f:
         f.write(render_transmission_svg())
 
     with open("README.md", "w", encoding="utf-8") as f:
@@ -484,4 +484,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
