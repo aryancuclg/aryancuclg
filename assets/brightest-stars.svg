@@ -1,0 +1,42 @@
+<svg width="840" height="286" viewBox="0 0 840 286" fill="none" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <radialGradient id="nebula-tl" cx="15%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#1A2B52" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#111729" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebula-br" cx="85%" cy="85%" r="65%">
+      <stop offset="0%" stop-color="#281B4B" stop-opacity="0.50"/>
+      <stop offset="55%" stop-color="#0E2438" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#1F293D" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <filter id="star-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+      .title { fill: #F8FAFC; font-weight: 700; }
+      .muted { fill: #8B949E; }
+      .accent { fill: #38BDF8; }
+      .card-bg { fill: #0D111A; fill-opacity: 0.86; stroke: #1F293D; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="285" rx="16" fill="#090B10" stroke="url(#border-glow)"/>
+  <rect x="1" y="1" width="838" height="284" rx="16" fill="url(#nebula-tl)"/>
+  <rect x="1" y="1" width="838" height="284" rx="16" fill="url(#nebula-br)"/>
+  <rect x="24" y="24" width="390" height="104" rx="12" class="card-bg"/><text x="42" y="54" class="font-sans title" font-size="15">aryancuclg</text><text x="42" y="77" class="font-sans muted" font-size="12">No description provided.</text><circle cx="47" cy="104" r="4.5" fill="#38BDF8"/><text x="58" y="108" class="font-sans muted" font-size="12">Code</text><text x="159" y="108" class="font-sans muted" font-size="12">★ 0</text><circle cx="370" cy="76" r="18" stroke="#1E293B" stroke-width="3.5" fill="none"/><circle cx="370" cy="76" r="18" stroke="url(#bar-grad)" stroke-width="3.5" fill="none" stroke-dasharray="56.5 113.1" stroke-linecap="round" transform="rotate(-90 370 76)"/><text x="370" y="80" text-anchor="middle" class="font-sans title" font-size="11">0</text><rect x="426" y="24" width="390" height="104" rx="12" class="card-bg"/><text x="444" y="54" class="font-sans title" font-size="15">aryanclg</text><text x="444" y="77" class="font-sans muted" font-size="12">No description provided.</text><circle cx="449" cy="104" r="4.5" fill="#38BDF8"/><text x="460" y="108" class="font-sans muted" font-size="12">Code</text><text x="561" y="108" class="font-sans muted" font-size="12">★ 0</text><circle cx="772" cy="76" r="18" stroke="#1E293B" stroke-width="3.5" fill="none"/><circle cx="772" cy="76" r="18" stroke="url(#bar-grad)" stroke-width="3.5" fill="none" stroke-dasharray="56.5 113.1" stroke-linecap="round" transform="rotate(-90 772 76)"/><text x="772" y="80" text-anchor="middle" class="font-sans title" font-size="11">0</text><rect x="24" y="142" width="390" height="104" rx="12" class="card-bg"/><text x="42" y="172" class="font-sans title" font-size="15">DBMS-Experiments</text><text x="42" y="195" class="font-sans muted" font-size="12">My DBMS experiments for 3rd semester.</text><circle cx="47" cy="222" r="4.5" fill="#38BDF8"/><text x="58" y="226" class="font-sans muted" font-size="12">PLpgSQL</text><text x="159" y="226" class="font-sans muted" font-size="12">★ 0</text><circle cx="370" cy="194" r="18" stroke="#1E293B" stroke-width="3.5" fill="none"/><circle cx="370" cy="194" r="18" stroke="url(#bar-grad)" stroke-width="3.5" fill="none" stroke-dasharray="56.5 113.1" stroke-linecap="round" transform="rotate(-90 370 194)"/><text x="370" y="198" text-anchor="middle" class="font-sans title" font-size="11">0</text><rect x="426" y="142" width="390" height="104" rx="12" class="card-bg"/><text x="444" y="172" class="font-sans title" font-size="15">skibidi</text><text x="444" y="195" class="font-sans muted" font-size="12">eh?</text><circle cx="449" cy="222" r="4.5" fill="#3572A5"/><text x="460" y="226" class="font-sans muted" font-size="12">Python</text><text x="561" y="226" class="font-sans muted" font-size="12">★ 0</text><circle cx="772" cy="194" r="18" stroke="#1E293B" stroke-width="3.5" fill="none"/><circle cx="772" cy="194" r="18" stroke="url(#bar-grad)" stroke-width="3.5" fill="none" stroke-dasharray="56.5 113.1" stroke-linecap="round" transform="rotate(-90 772 194)"/><text x="772" y="198" text-anchor="middle" class="font-sans title" font-size="11">0</text>
+</svg>

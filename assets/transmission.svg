@@ -1,0 +1,44 @@
+<svg width="840" height="96" viewBox="0 0 840 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <radialGradient id="nebula-tl" cx="15%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#1A2B52" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#111729" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebula-br" cx="85%" cy="85%" r="65%">
+      <stop offset="0%" stop-color="#281B4B" stop-opacity="0.50"/>
+      <stop offset="55%" stop-color="#0E2438" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#1F293D" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <filter id="star-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+      .title { fill: #F8FAFC; font-weight: 700; }
+      .muted { fill: #8B949E; }
+      .accent { fill: #38BDF8; }
+      .card-bg { fill: #0D111A; fill-opacity: 0.86; stroke: #1F293D; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="95" rx="16" fill="#090B10" stroke="url(#border-glow)"/>
+  <rect x="1" y="1" width="838" height="94" rx="16" fill="url(#nebula-tl)"/>
+  <rect x="24" y="18" width="792" height="60" rx="12" class="card-bg"/>
+  <rect x="330" y="30" width="180" height="36" rx="18" fill="#131A2B" stroke="url(#border-glow)" stroke-width="1.2"/>
+  <circle cx="356" cy="48" r="5" fill="#38BDF8" filter="url(#star-glow)"/>
+  <text x="428" y="53" text-anchor="middle" class="font-sans title" font-size="13.5">@aryancuclg</text>
+</svg>
