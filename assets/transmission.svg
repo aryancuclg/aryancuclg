@@ -6,14 +6,14 @@
       <stop offset="55%" stop-color="#111729" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="nebula-br" cx="72%" cy="62%" r="65%">
-      <stop offset="0%" stop-color="#1D2747" stop-opacity="0.48"/>
+    <radialGradient id="nebula-br" cx="72%" cy="55%" r="65%">
+      <stop offset="0%" stop-color="#1E294B" stop-opacity="0.52"/>
       <stop offset="55%" stop-color="#13192E" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
-      <stop offset="35%" stop-color="#93C5FD" stop-opacity="0.65"/>
+      <stop offset="30%" stop-color="#93C5FD" stop-opacity="0.75"/>
       <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="border-glow" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -26,7 +26,7 @@
       <stop offset="100%" stop-color="#818CF8"/>
     </linearGradient>
     <filter id="star-glow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -49,12 +49,8 @@
         50% { transform: scale(1.45); opacity: 0.62; }
       }
       @keyframes coreBreathe {
-        0%, 100% { opacity: 0.82; }
+        0%, 100% { opacity: 0.85; }
         50% { opacity: 1; }
-      }
-      @keyframes galaxyDrift {
-        0%, 100% { transform: translate(0px, 0px); }
-        50% { transform: translate(0px, -3px); }
       }
       @keyframes fillBar {
         from { transform: scaleX(0); }
@@ -70,7 +66,6 @@
       .star-c { animation: twinkle 5.2s ease-in-out 2.3s infinite; }
       .node-halo { transform-box: fill-box; transform-origin: center; animation: pulseHalo 3s ease-in-out infinite; }
       .core-anim { animation: coreBreathe 3.6s ease-in-out infinite; }
-      .galaxy-drift { animation: galaxyDrift 7s ease-in-out infinite; }
       .bar-anim { transform-box: fill-box; transform-origin: left center; animation: fillBar 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
       .pill-pulse { animation: sweepGlow 3s ease-in-out infinite; }
     </style>
