@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-  <img src="./assets/hero-galaxy.svg?v=1797160270" alt="aryancuclg Spiral Galaxy" width="840" />
+  <img src="./assets/hero-galaxy.svg?v=1797217373" alt="aryancuclg Spiral Galaxy" width="840" />
 </p>
 
 <p align="center">
@@ -14,20 +14,20 @@
 ### Brightest stars
 
 <p align="center">
-  <img src="./assets/brightest-stars.svg?v=1797160270" alt="Brightest Stars Repositories" width="840" />
+  <img src="./assets/brightest-stars.svg?v=1797217373" alt="Brightest Stars Repositories" width="840" />
 </p>
 
 ### Elements
 
 <p align="center">
-  <img src="./assets/elements-stack.svg?v=1797160270" alt="Language Stack" width="840" />
+  <img src="./assets/elements-stack.svg?v=1797217373" alt="Language Stack" width="840" />
 </p>
 
 ### Transmission
 
 <p align="center">
   <a href="https://github.com/aryancuclg">
-    <img src="./assets/transmission.svg?v=1797160270" alt="Connect with @aryancuclg" width="840" />
+    <img src="./assets/transmission.svg?v=1797217373" alt="Connect with @aryancuclg" width="840" />
   </a>
 </p>
 
